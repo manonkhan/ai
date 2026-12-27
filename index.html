@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpineCreatives — AI Is Your Spine | Official Bangladesh AI Store</title>
+  <meta name="description" content="AI is your spine. You are the strength. AI is your extra brain — boost your power with AI. Official Bangladesh AI & creative tools subscription store by SpineCreatives (+9% fee)." />
+  <link rel="icon" type="image/png" href="assets/spinecreatives-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <img src="assets/spinecreatives-logo.png" alt="SpineCreatives Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">SpineCreatives<span class="brand-accent">.ai</span></span>
+          <span class="brand-tag">by Manon Khan</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalog">All 100 AI Tools</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-picker" title="Select your local currency">
+          <label for="currencySelect" class="sr-only">Currency</label>
+          <select id="currencySelect" aria-label="Select Currency">
+            <option value="USD">🇺🇸 USD ($)</option>
+            <option value="BDT" selected>🇧🇩 BDT (৳)</option>
+            <option value="INR">🇮🇳 INR (₹)</option>
+            <option value="PKR">🇵🇰 PKR (Rs)</option>
+            <option value="EUR">🇪🇺 EUR (€)</option>
+            <option value="GBP">🇬🇧 GBP (£)</option>
+            <option value="AED">🇦🇪 AED (د.إ)</option>
+          </select>
+        </div>
+        <button id="headerWhatsappBtn" class="btn btn-primary btn-sm">
+          <span>WhatsApp Support</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Minimal White Hero with Full-Width 2D Line-Art Interactive Scene -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>AI is your spine.<br /><span class="hero-accent">You are the strength.</span></h1>
+      <p class="hero-sub">
+        <strong>AI is your extra brain — boost your power with AI.</strong> 100% official subscriptions in Bangladesh (ChatGPT, Claude, Gemini, Grok, Adobe &amp; 95+ more). Pay easily via bKash, Nagad, or Card.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Explore 100 Official Tools</a>
+      </div>
+    </div>
+
+    <!-- Full-Width Bottom 2D Line-Art Animation (Left to Right) -->
+    <div class="line-art-stage">
+      <canvas id="lineArtWorld" aria-label="Interactive 2D line art animation of miniature creators using AI models"></canvas>
+    </div>
+  </section>
+
+  <!-- Controls & Catalog -->
+  <main id="catalog" class="catalog-section">
+    <div class="container">
+      <!-- Search & Filter Bar -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search 100 AI models (e.g., Gemini, Claude, ChatGPT, Grok, Adobe, Cursor)..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="rate-meter" id="rateMeter" title="Real-time USD exchange rate">
+          <span class="live-dot" id="rateLiveDot"></span>
+          <span id="rateInfo">1 USD = 122.00 BDT • +9% fee</span>
+          <button type="button" class="rate-refresh-btn" id="refreshRateBtn" aria-label="Refresh live USD rate" title="Refresh live rate">↻</button>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="Product Categories">
+        <!-- Populated by app.js -->
+      </div>
+
+      <!-- Results Count -->
+      <div class="results-meta">
+        <span id="resultsCount">Showing 100 products</span>
+        <span class="fee-note">All prices show 100% Official USD + 9% converted to <strong id="activeCurrencyLabel">BDT</strong></span>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid">
+        <!-- Populated by app.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <p>No AI products matched your search. Try clearing the search or switching categories.</p>
+        <button id="resetFiltersBtn" class="btn btn-outline">Reset Filters</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="info-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Hassle-Free in 3 Simple Steps</h2>
+        <p>No international credit card or dollar endorsement required.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 96 56" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="24" height="40" rx="5" />
+              <rect x="38" y="8" width="24" height="18" rx="4" />
+              <rect x="38" y="30" width="24" height="18" rx="4" />
+              <rect x="68" y="8" width="20" height="40" rx="5" />
+              <path d="M14 18h12M14 25h8M14 32h12" />
+            </svg>
+          </div>
+          <div class="step-num">01</div>
+          <h3>Pick AI</h3>
+          <p>Pick any official AI model.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 96 56" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="16" y="12" width="64" height="36" rx="6" />
+              <path d="M16 23h64" />
+              <circle cx="29" cy="35" r="3.5" />
+              <path d="M39 35h28" />
+            </svg>
+          </div>
+          <div class="step-num">02</div>
+          <h3>Payment</h3>
+          <p>bKash, Nagad, or Rocket.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 96 56" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 30c0-10 12-18 30-18s30 8 30 18c0 5-3 9-8 12l3 6-9-3c-5 2-10 3-16 3-18 0-30-8-30-18z" />
+              <path d="M39 30l6 6 12-12" />
+            </svg>
+          </div>
+          <div class="step-num">03</div>
+          <h3>Instant WhatsApp Support</h3>
+          <p>Instant WhatsApp support for activation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bangladeshi Client Reviews (3-Row Rolling Left-to-Right Marquee) -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="reviews-badge">★★★★★ 5.0 Rated Across Bangladesh</span>
+        <h2>Trusted by Creators &amp; Teams in BD</h2>
+        <p>30+ verified official subscription reviews from Dhaka, Chattogram, Sylhet, Rajshahi &amp; beyond.</p>
+      </div>
+    </div>
+
+    <div class="reviews-marquee" id="reviewsMarquee">
+      <!-- 3 rolling rows populated by reviews-and-bot.js -->
+    </div>
+
+    <div class="container write-review-wrap">
+      <button type="button" class="btn btn-outline" id="toggleReviewFormBtn">Write Your Review</button>
+      <form class="write-review-form hidden" id="writeReviewForm">
+        <h3>Share Your Experience</h3>
+        <div class="write-review-grid">
+          <input type="text" id="revName" required placeholder="Your Name (e.g. Arif)" />
+          <input type="text" id="revLoc" required placeholder="City / Area (e.g. Mirpur, Dhaka)" />
+        </div>
+        <textarea id="revText" rows="2" required placeholder="Write your review in Bangla, English, or Banglish..."></textarea>
+        <div class="write-review-actions">
+          <span class="review-stars">★★★★★ 5.0</span>
+          <button type="submit" class="btn btn-primary btn-sm">Post Review</button>
+        </div>
+      </form>
+      <p class="review-thanks hidden" id="reviewThanks">Dhonnobad! Your 5-star review is now live in the feed above. ★★★★★</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/spinecreatives-logo.png" alt="SpineCreatives" class="footer-logo" />
+        <div>
+          <strong>SpineCreatives</strong> — Curated by Manon Khan
+          <p class="footer-note">100% Official AI subscription concierge. All trademarks belong to their respective owners.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Catalog (100)</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#" id="footerWhatsappLink">Order on WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Single-Page Order Modal -->
+  <div class="modal-backdrop hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close order modal">&times;</button>
+
+      <div class="modal-product-header">
+        <div class="product-icon modal-icon" id="modalProductIcon">AI</div>
+        <div>
+          <span class="modal-category" id="modalProductCategory">Category</span>
+          <h3 id="modalTitle">Product Name</h3>
+          <p class="modal-billing" id="modalProductBilling">Monthly Subscription</p>
+        </div>
+      </div>
+
+      <!-- Transparent Price Breakdown -->
+      <div class="price-breakdown">
+        <div class="breakdown-row">
+          <span>Official Price</span>
+          <span id="breakdownBase">$20.00</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Service &amp; Conversion Fee (9%)</span>
+          <span id="breakdownFee">+$1.80</span>
+        </div>
+        <div class="breakdown-row total">
+          <span>Total Payable (<span id="breakdownCurrency">BDT</span>)</span>
+          <span id="breakdownTotal">৳2,684</span>
+        </div>
+        <div class="breakdown-usd-note" id="breakdownUsdNote">Total in USD: $22.00</div>
+      </div>
+
+      <!-- Order Form -->
+      <form id="orderForm" class="order-form">
+        <div class="form-group">
+          <label for="customerName">Your Name</label>
+          <input type="text" id="customerName" required placeholder="e.g. Tariqul Islam" />
+        </div>
+
+        <div class="form-group">
+          <label for="customerEmail">Activation Email (for your AI account)</label>
+          <input type="email" id="customerEmail" required placeholder="you@gmail.com" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="planType">Account Type</label>
+            <select id="planType">
+              <option value="Personal Activation (Your Email)">Personal (Your Email)</option>
+              <option value="New Dedicated Account">New Dedicated Account</option>
+              <option value="Team Seat Invite">Official Team Seat</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Easy Payment Method</label>
+            <select id="paymentMethod">
+              <option value="bKash (Send Money / Merchant)">bKash (Easy Mobile Pay)</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Rocket / Upay">Rocket / Upay</option>
+              <option value="Local Bank Transfer (BDT)">Bank Transfer (NPSB / BEFTN)</option>
+              <option value="Visa / Mastercard">Visa / Mastercard</option>
+              <option value="UPI / PayTM">UPI / PayTM</option>
+              <option value="PayPal / Wise">PayPal / Wise</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderNotes">Notes (Optional)</label>
+          <input type="text" id="orderNotes" placeholder="e.g. Need 3 months or renewal" />
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp btn-full">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094s.766-2.188 1.047-2.484c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.234.203-.313.422-.266.703-.156.281.094 1.797.844 2.109 1 .313.156.516.234.594.359.078.141.078.797-.172 1.5z"/>
+          </svg>
+          <span>Confirm &amp; Order on WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Spiny — Cute Flying Mini Pet AI Assistant in Bottom-Right -->
+  <div class="spiny-root" id="spinyRoot">
+    <div class="spiny-panel hidden" id="spinyPanel" role="dialog" aria-label="Spiny Assistant">
+      <div class="spiny-header">
+        <div class="spiny-title-wrap">
+          <span class="spiny-mini-dot"></span>
+          <div>
+            <strong>Spiny</strong>
+            <span>Your mini AI pet &amp; guide</span>
+          </div>
+        </div>
+        <button type="button" class="spiny-close" id="spinyCloseBtn" aria-label="Close Spiny">&times;</button>
+      </div>
+
+      <div class="spiny-tabs">
+        <button type="button" class="spiny-tab active" data-tab="chat">Chat &amp; Guide</button>
+        <button type="button" class="spiny-tab" data-tab="calc">Cost Calculator</button>
+        <button type="button" class="spiny-tab" data-tab="game">Mini Game</button>
+      </div>
+
+      <!-- Chat Tab -->
+      <div class="spiny-body" id="spinyTabChat">
+        <div class="spiny-messages" id="spinyMessages"></div>
+        <div class="spiny-quick-actions" id="spinyQuickActions">
+          <button type="button" data-action="nav-catalog">100 AI Tools</button>
+          <button type="button" data-action="nav-how">How It Works</button>
+          <button type="button" data-action="nav-reviews">Reviews</button>
+          <button type="button" data-action="about">About You</button>
+          <button type="button" data-action="open-calc">Calculator</button>
+        </div>
+        <form class="spiny-input-row" id="spinyChatForm">
+          <input type="text" id="spinyInput" placeholder="Say salam, ask about AI, or 'find claude'..." autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+
+      <!-- Built-in Total Cost Calculator Tab -->
+      <div class="spiny-body hidden" id="spinyTabCalc">
+        <div class="spiny-calc-box">
+          <label for="spinyCalcProduct">Choose AI Model (or enter USD)</label>
+          <select id="spinyCalcProduct"></select>
+
+          <div class="spiny-calc-row">
+            <div>
+              <label for="spinyCalcUsd">Official USD ($)</label>
+              <input type="number" id="spinyCalcUsd" min="1" step="0.01" value="20" />
+            </div>
+            <div>
+              <label for="spinyCalcQty">Months / Qty</label>
+              <input type="number" id="spinyCalcQty" min="1" max="24" value="1" />
+            </div>
+          </div>
+
+          <div class="spiny-calc-result" id="spinyCalcResult">
+            <!-- Populated by reviews-and-bot.js -->
+          </div>
+          <button type="button" class="btn btn-whatsapp btn-full" id="spinyCalcOrderBtn">Order This on WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Fun Mini Game Tab -->
+      <div class="spiny-body hidden" id="spinyTabGame">
+        <div class="spiny-game-box">
+          <p class="spiny-game-title">Play Rock-Paper-Scissors with Spiny! 🎮</p>
+          <div class="spiny-rps-btns">
+            <button type="button" data-rps="Rock">🪨 Rock</button>
+            <button type="button" data-rps="Paper">📄 Paper</button>
+            <button type="button" data-rps="Scissors">✂️ Scissors</button>
+          </div>
+          <div class="spiny-game-status" id="spinyGameStatus">Pick a move to challenge Spiny!</div>
+          <div class="spiny-game-score" id="spinyGameScore">Wins: 0 • Draws: 0 • Spiny: 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cute Flying Spice-Shaped Pet Button -->
+    <button type="button" class="spiny-pet-btn" id="spinyToggleBtn" aria-label="Open Spiny">
+      <span class="spiny-pet-bubble" id="spinyPetBubble">Assalamualaikum boss! 👋</span>
+      <svg class="spiny-pet-svg" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <!-- Cute fluttering wings -->
+        <ellipse class="spiny-wing-left" cx="15" cy="36" rx="10" ry="5" transform="rotate(-18 15 36)" fill="#ffffff" stroke="#111827" stroke-width="2" />
+        <ellipse class="spiny-wing-right" cx="57" cy="36" rx="10" ry="5" transform="rotate(18 57 36)" fill="#ffffff" stroke="#111827" stroke-width="2" />
+        <!-- Antenna -->
+        <line x1="36" y1="15" x2="36" y2="8" stroke="#111827" stroke-width="2" stroke-linecap="round" />
+        <circle cx="36" cy="6.5" r="3" fill="#ef412d" stroke="#111827" stroke-width="1.5" />
+        <!-- Spice / Spine diamond-rounded body -->
+        <path d="M36 14 C48 14 55 24 55 36 C55 48 46 58 36 58 C26 58 17 48 17 36 C17 24 24 14 36 14 Z" fill="#ef412d" stroke="#111827" stroke-width="2.2" />
+        <!-- Cute face visor -->
+        <rect x="23" y="27" width="26" height="16" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+        <!-- Blinking eyes -->
+        <circle cx="31" cy="35" r="2.4" fill="#111827" />
+        <circle cx="41" cy="35" r="2.4" fill="#111827" />
+        <!-- Cute smile -->
+        <path d="M33.5 38.5 Q36 41 38.5 38.5" stroke="#ef412d" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <script src="bg-animation.js"></script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+  <script src="reviews-and-bot.js"></script>
+</body>
+</html>
